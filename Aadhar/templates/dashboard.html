@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        body { font-family: Arial; text-align: center; background: #f5f6fa; }
+
+        .card {
+            background: white;
+            padding: 15px;
+            margin: 10px auto;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .taken { background: green; color: white; }
+        .missed { background: red; color: white; }
+
+        .big-btn {
+            font-size: 18px;
+            padding: 15px;
+            width: 90%;
+        }
+    </style>
+</head>
+<body>
+
+<h2>👋 Welcome {{ user[1] }}</h2>
+
+<div class="card">
+    <h3>Add Medicine 💊</h3>
+    <form method="POST" action="/add_medicine">
+        <input type="text" name="name" placeholder="Medicine Name" required><br><br>
+        <input type="time" name="time" required><br><br>
+        <button class="big-btn">Add</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3>Your Medicines</h3>
+
+    {% for m in meds %}
+        <div style="margin:10px;">
+            💊 {{ m[2] }} ⏰ {{ m[3] }} <br>
+            Status: {{ m[4] }} <br>
+
+            <a href="/update_status/{{ m[0] }}/Taken">
+                <button class="taken">Taken</button>
+            </a>
+
+            <a href="/update_status/{{ m[0] }}/Missed">
+                <button class="missed">Missed</button>
+            </a>
+        </div>
+    {% endfor %}
+</div>
+
+<!-- 🔥 SIMPLE MODE BUTTON -->
+<div class="card">
+    <h3>Simple Mode</h3>
+    <button class="big-btn" onclick="speakReminder()">🔊 Speak Reminder</button>
+</div>
+
+<script>
+function speakReminder() {
+    let msg = "Time to take your medicine";
+    let speech = new SpeechSynthesisUtterance(msg);
+    speech.lang = "en-US";
+    window.speechSynthesis.speak(speech);
+}
+</script>
+
+<br>
+<a href="/logout">Logout</a>
+
+</body>
+</html>

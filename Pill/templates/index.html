@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pill Reminder 💊</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            margin: 50px auto;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        input, button {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #27ae60;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #219150;
+        }
+
+        .phone-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .prefix {
+            background: #ddd;
+            padding: 10px;
+            border-radius: 5px 0 0 5px;
+        }
+
+        .phone-box input {
+            border-radius: 0 5px 5px 0;
+            border-left: none;
+        }
+
+        ul {
+            text-align: left;
+        }
+
+        li {
+            background: #ecf0f1;
+            margin: 5px;
+            padding: 8px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>💊 Pill Reminder</h2>
+
+    <form method="POST">
+        
+        <div class="phone-box">
+            <span class="prefix">+91</span>
+            <input type="text" name="phone" placeholder="Enter phone number" required>
+        </div>
+
+        <input type="text" name="medicine" placeholder="Medicine Name (e.g. BP)" required>
+
+        <input type="time" name="time" required>
+
+        <button type="submit">Add Reminder</button>
+    </form>
+
+    <h3>📅 Scheduled Reminders</h3>
+    <ul>
+        {% for r in reminders %}
+            <li>
+                💊 {{ r[1] }} at ⏰ {{ r[2] }} → 📱 {{ r[0] }}
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+
+</body>
+</html>

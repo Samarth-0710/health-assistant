@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Health Assistant 💊</title>
+
+    <style>
+        body { font-family: Arial; text-align: center; background: #f4f6f9; }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 320px;
+            border-radius: 10px;
+        }
+
+        input, button, select {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button { background: #27ae60; color: white; }
+
+        .reminder {
+            background: #ecf0f1;
+            margin: 5px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>💊 Smart Health Assistant</h2>
+
+<div class="card">
+    <h3>Enter Details</h3>
+    <form method="POST">
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="number" name="age" placeholder="Age" required>
+        <button>Save</button>
+    </form>
+</div>
+
+{% if user.name %}
+
+<div class="card">
+    <h3>👤 {{ user.name }}</h3>
+    <p>Age: {{ user.age }}</p>
+</div>
+
+<div class="card">
+    <h3>💉 Vaccines</h3>
+    {% for v in vaccines %}
+        <p>✔ {{ v }}</p>
+    {% endfor %}
+</div>
+
+<div class="card">
+    <h3>💊 Add Reminder</h3>
+    <form method="POST" action="/add_reminder" onsubmit="setLang()">
+
+        <input type="hidden" name="lang" id="lang_input">
+
+        <input type="text" name="phone" placeholder="Phone" required>
+        <input type="text" name="medicine" placeholder="Medicine" required>
+        <input type="time" name="time" required>
+
+        <button>Add Reminder</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3>📅 Scheduled Reminders</h3>
+
+    {% for r in reminders %}
+        <div class="reminder">
+            💊 {{ r[0] }} <br>
+            ⏰ {{ r[1] }} <br>
+            📱 {{ r[2] }}
+        </div>
+    {% endfor %}
+</div>
+
+{% endif %}
+
+<script>
+function setLang() {
+    document.getElementById("lang_input").value =
+        document.getElementById("language").value;
+}
+</script>
+
+</body>
+</html>
